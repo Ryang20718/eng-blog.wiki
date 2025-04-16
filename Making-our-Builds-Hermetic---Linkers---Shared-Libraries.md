@@ -1,12 +1,6 @@
-## Debugging a Segfault Caused by Duplicate Shared Libraries
+### Goal: Make our Monorepo hermetic so we can upgrade OS's 
 
-### Goal: Make our Monorepo hermetic so we can upgrade OS's without affecting the bazel remote cache
-
-### Problem: Builds aren't hermetic even though I had created a hermetic cc toolchain.
-
-So it started out with our remote cache getting poisoned. weird so files were getting linked to a different libc, causing CI to fail.
-
-Turns out, we wanted to upgrade OS versions. well funnily enough, we weren't using a hermetic cc toolchain at this time so this makes sense as to why this is the case.
+So we wanted to make our builds hermetic. This way we could upgrade OS's without having issues with backwards compatibility. However, our builds aren't hermetic. So... I created a cc toolchain to make it hermetic. However, even after this, our bazel remote cache getting poisoned. weird so files were getting linked to a different libc, causing CI to fail.
 
 Fast forward a week. I've now created our hermetic cc toolchain with a hermetic sysroot. We're ready now to upgrade right? nope.....
 
